@@ -31,4 +31,13 @@ public class PatientService {
 //                .collect(Collectors.toList());
 //    }
 
+   @Transactional
+    public void  testPatientTransaction(){
+        Patient p1 = patientRepository.findById(1L).orElseThrow();
+        Patient p2 = patientRepository.findById(2L).orElseThrow();
+
+        System.out.println(p1+" "+p2);
+        System.out.println(p1==p2);
+    }
+
 }
