@@ -23,13 +23,14 @@ public class PatientTests {
     private PatientRepository patientRepository;
     @Autowired
     private PatientService patientService;
-   // @Test
-//    public void testPatientRepository() {
-////.findAllPatientWithAppointment();
+    @Test
+    public void testPatientRepository() {
+//.findAllPatientWithAppointment();
 //        List<Patient> patientList = patientRepository.findAll();
-//        System.out.println(patientList);
-//
-//    }
+        List<Patient> patientList = patientRepository.findAllPatientWithAppointment();
+        System.out.println(patientList);
+
+    }
 
     @Test
     public void testTransactionMethods() {
@@ -63,5 +64,7 @@ public class PatientTests {
         for(BloodGroupCountResponseEntity bloodGroupCountResponse: bloodGroupList) {
             System.out.println(bloodGroupCountResponse);
         }
+
+
     }
 }

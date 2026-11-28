@@ -1,9 +1,13 @@
 package com.codingshuttle.hospitalManagement.repository;
 
 import com.codingshuttle.hospitalManagement.dto.BloodGroupCountResponseEntity;
+import com.codingshuttle.hospitalManagement.dto.BloodGroupStats;
+import com.codingshuttle.hospitalManagement.dto.CPatientInfo;
+import com.codingshuttle.hospitalManagement.dto.IPatientInfo;
 import com.codingshuttle.hospitalManagement.entity.Patient;
 import com.codingshuttle.hospitalManagement.entity.type.BloodGroupType;
 import jakarta.transaction.Transactional;
+import org.hibernate.sql.Update;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -48,7 +52,29 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     int updateNameWithId(@Param("name") String name, @Param("id") Long id);
 //
 
-    //    @Query("SELECT p FROM Patient p LEFT JOIN FETCH p.appointments a LEFT JOIN FETCH a.doctor")
+     @Query("SELECT p FROM Patient p LEFT JOIN FETCH p.appointments a LEFT JOIN FETCH a.doctor")
 //    @Query("SELECT p FROM Patient p LEFT JOIN FETCH p.appointments")
-//    List<Patient> findAllPatientWithAppointment();}
+    List<Patient> findAllPatientWithAppointment();
+
+
+     // This is belongs to projection in spring data jpa
+
+     @Query("Select p.id as id ,p.name as name ,p.email as email from Patient p")
+     List<IPatientInfo> getAllPatientsInfo();
+
+     @Query("Select new com.codingshuttle.hospitalManagement.dto.CPatientInfo(p.id , p.name ) "+ " from Patient p")
+     List<CPatientInfo> getAllPatientsInfoConcrete();
+
+
+     @Query(" Select new com.codingshuttle.hospitalManagement.dto.BloodGroupStats(p.bloodGroup," + "Count(p))  from Patient p group by p.bloodGroup order by COUNT(p)")
+    List<BloodGroupStats> getBloodGroupStats();
+
+
+     @Transactional
+     @Modifying
+     @Query("Update Patient p set p.name = :name  where p.id = :id")
+     int updatePatientNameWithId(@Param("name") String name, @Param("id") Long id);
+
+
 }
+

@@ -7,6 +7,8 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @ToString
@@ -55,5 +57,17 @@ public class Patient {
 
     @Enumerated(EnumType.STRING)
     private BloodGroupType bloodGroup;
+
+    @OneToOne(cascade = {CascadeType.ALL}, orphanRemoval = true)
+    //@OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}) // this will work during update time but we need to work if patient wants to remove his insurance they can remove easily so we use ALL.
+    @JoinColumn(name = "patient_insurance_id") // owning side
+    private Insurance insurance;
+
+    //@OneToMany(mappedBy = "patient", cascade = {CascadeType.REMOVE}, orphanRemoval = true, fetch = FetchType.EAGER)
+
+   @OneToMany(mappedBy = "patient", cascade = {CascadeType.REMOVE}, orphanRemoval = true, fetch = FetchType.EAGER)
+  // @OneToMany(mappedBy = "patient",fetch = FetchType.EAGER)
+   // @ToString.Exclude
+   private List<Appointment> appointments  = new ArrayList<>();
 
 }
